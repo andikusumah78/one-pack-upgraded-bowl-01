@@ -36,6 +36,19 @@ def main() -> None:
     text = TEXT.strip()
     assert 1 <= len(text) <= 1000, f"recipe is {len(text)} chars, must be 1-1000"
     assert text and text == text.strip(), "recipe must not be only whitespace"
+    # The judge brief needs every part present: amounts for the broth
+    # boost, protein, vegetables, egg and toppings, timed steps, two
+    # variations and three tips — refuse to ship a recipe missing one.
+    for section in (
+        "Broth boost:",
+        "Protein:",
+        "Vegetables:",
+        "Toppings:",
+        "Cook:",
+        "Variations:",
+        "Tips:",
+    ):
+        assert section in text, f"recipe is missing {section}"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(text)
